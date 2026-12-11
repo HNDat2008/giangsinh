@@ -1,546 +1,396 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Giáng Sinh 2026 ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
-    rel="stylesheet"
- /> <script src="https://cdn.tailwindcss.com"></script>
- <script src="[https://chrimast-a14c4-default-rtdb.asia-southeast1.firebasedatabase.app/](https://chrimast-a14c4-default-rtdb.asia-southeast1.firebasedatabase.app/)"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'serif'],
-            script: ['"Dancing Script"', 'cursive'],
-          },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #071120;
+      --bg-secondary: #0d1d35;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --gold: #fbbf24;
+    }
+
+    body.theme-warm {
+      --bg-primary: #1a0d10;
+      --bg-secondary: #2b1419;
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --accent-border: rgba(251, 146, 60, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: radial-gradient(circle at 50% 0%, var(--bg-secondary) 0%, var(--bg-primary) 72%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.8s ease;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Loading Screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0e2038 0%, #060e1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tree-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawTree 1.8s ease-out forwards;
+    }
+
+    @keyframes drawTree {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 6s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    .glass-card {
+      background: rgba(15, 29, 52, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.35s ease;
+    }
+
+    body.theme-warm .glass-card {
+      background: rgba(42, 20, 25, 0.62);
+      border-color: rgba(251, 146, 60, 0.18);
+    }
+
+    .glow-accent {
+      box-shadow: 0 0 28px var(--accent-soft);
+      border-color: var(--accent-border) !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      75% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .ornament-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
 </head>
-<body data-mood="alone" class="relative antialiased selection:bg-sky-400/30 selection:text-white">
-  <div class="ambient-orb ambient-orb-1"></div>
-  <div class="ambient-orb ambient-orb-2"></div>
-  <div class="ambient-orb ambient-orb-3"></div>
-  <canvas id="snow-canvas"></canvas>
-  <div id="preloader" aria-label="Đang tải Giáng Sinh 2026">
-    <div class="relative flex flex-col items-center px-6 text-center max-w-md w-full">
-      <!-- Animated Glowing SVG Christmas Tree -->
-      <svg class="w-36 h-44 mb-5 overflow-visible" viewBox="0 0 160 200" fill="none">
-        <defs>
-          <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde68a" />
-            <stop offset="50%" stop-color="#7dd3fc" />
-            <stop offset="100%" stop-color="#fbbf24" />
-          </linearGradient>
-          <filter id="loaderGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <path
-          class="loader-tree-path"
-          filter="url(#loaderGlow)"
-          d="M80 28 L52 74 L68 74 L38 118 L58 118 L26 164 L134 164 L102 118 L122 118 L92 74 L108 74 Z M72 164 L72 186 L88 186 L88 164"
-          stroke="url(#loaderGrad)"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+<body class="theme-alone">
+  <!-- Màn hình Loading Giáng Sinh -->
+  <div id="loader">
+    <svg width="110" height="125" viewBox="0 0 110 125" fill="none" class="mb-5 drop-shadow-[0_0_16px_rgba(251,191,36,0.45)]">
+      <defs>
+        <linearGradient id="treeGrad" x1="0" y1="0" x2="110" y2="125" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="55%" stop-color="#a7f3d0" />
+          <stop offset="100%" stop-color="#fbbf24" />
+        </linearGradient>
+      </defs>
+      <polygon points="55,6 59,15 69,16 61,23 63,32 55,27 47,32 49,23 41,16 51,15" fill="#fbbf24" />
+      <path class="tree-stroke" d="M55 24 L26 56 H42 L20 82 H38 L14 108 H48 V120 H62 V108 H96 L72 82 H90 L68 56 H84 Z" stroke="url(#treeGrad)" stroke-width="3" stroke-linejoin="round" />
+    </svg>
+    <h2 class="font-serif-display italic text-3xl text-amber-200 tracking-wide mb-2">Giáng Sinh 2026</h2>
+    <p id="loader-text" class="text-sm text-slate-300 mb-5">Đang gom tuyết đầu mùa...</p>
+    <div class="w-64 h-1.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+      <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-emerald-300 to-amber-300 transition-all duration-150"></div>
+    </div>
+    <span id="loader-percent" class="text-xs text-slate-400 mt-2 font-mono">0%</span>
+  </div>
 
-        <polygon
-          class="loader-star"
-          points="80,8 84,18 95,18 86,25 89,35 80,29 71,35 74,25 65,18 76,18"
-          fill="#fde047"
-        />
-      </svg>
+  <!-- Hiệu ứng tuyết rơi nền -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
-      <h2 class="font-script text-3xl sm:text-4xl text-amber-200 tracking-wide mb-2">
+  <!-- Nội dung chính -->
+  <main class="relative z-20 max-w-5xl mx-auto px-4 pt-10 pb-32 space-y-14">
+    <!-- Hero & Đánh dấu trạng thái -->
+    <header class="text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-amber-200">
+        <span>✨ Mùa Đông 2026</span>
+        <span class="text-white/30">•</span>
+        <span id="sync-badge" class="text-emerald-300">● Đã kết nối cộng đồng</span>
+      </div>
+
+      <h1 class="font-serif-display text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-r from-white via-amber-100 to-sky-200 bg-clip-text text-transparent">
         Giáng Sinh 2026
-      </h2>
-      <p id="loader-caption" class="text-sm sm:text-base text-sky-200/90 h-6 mb-5 transition-opacity duration-300">
-        Đang gom tuyết đầu mùa...
-      </p>
-      <div class="w-full max-w-xs h-2 bg-white/10 rounded-full overflow-visible relative border border-white/15">
-        <div
-          id="loader-bar"
-          class="h-full rounded-full bg-gradient-to-r from-sky-300 via-amber-200 to-amber-400 transition-all duration-150 relative"
-          style="width: 0%"
-        >
-          <span
-            class="absolute -right-2.5 -top-2.5 text-base drop-shadow-[0_0_8px_rgba(253,224,71,0.9)]"
-            aria-hidden="true"
-            >✨</span
-          >
-        </div>
-      </div>
-      <span id="loader-percent" class="mt-3 text-xs tracking-widest text-white/60 font-medium">0%</span>
-    </div>
-  </div>
-  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
-
-    <header class="pt-6 pb-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
-        <span class="text-2xl group-hover:rotate-12 transition-transform">🎄</span>
-        <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-white">
-          Noel <span class="text-amber-300">2026</span>
-        </span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
-        <a href="#countdown-section" class="hover:text-white transition-colors">Đếm ngược</a>
-        <a href="#trees-section" class="hover:text-white transition-colors">Cây thông</a>
-        <a href="#wishes-section" class="hover:text-white transition-colors">Hộp quà lời chúc</a>
-        <a href="#wall-section" class="hover:text-white transition-colors">Tường điều ước</a>
-      </nav>
-      <button
-        id="quick-music-btn"
-        class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 hover:scale-105 active:scale-95"
-      >
-        <span>🎵</span>
-        <span class="hidden sm:inline">Chẳng Giống Giáng Sinh</span>
-        <span class="sm:hidden">Nhạc Noel</span>
-      </button>
-    </header>
-    <section class="pt-8 sm:pt-14 pb-12 text-center reveal">
-      <div
-        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-amber-200 mb-6"
-      >
-        <span>✨</span>
-        <span>Mùa đông an lành • 25.12.2026</span>
-      </div>
-
-      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4 leading-tight">
-        Giáng Sinh <span class="font-script font-normal text-amber-300 text-5xl sm:text-7xl lg:text-8xl">2026</span>
       </h1>
-
-      <p
-        id="hero-subtitle"
-        class="max-w-2xl mx-auto text-sm sm:text-lg text-white/80 leading-relaxed mb-9 transition-all duration-500 px-2"
-      >
-        Dù ngoài kia phố xá đông vui hay chỉ có một mình bên tách trà nóng, mong trái tim bạn đêm nay vẫn thật dịu êm và bình yên.
+      <p class="max-w-xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
+        Dù mùa đông năm nay bạn đang thảnh thơi một mình hay đã tìm thấy một bàn tay để sưởi ấm, hãy để lại một dấu ấn nhỏ cho đêm Noel thật trọn vẹn.
       </p>
-      <div class="max-w-xl mx-auto glass-card rounded-3xl p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-3 px-1">
-          <span class="text-xs sm:text-sm uppercase tracking-wider text-white/70 font-medium">
-            Đánh dấu Giáng Sinh năm nay của bạn
-          </span>
-          <span
-            id="marked-badge"
-            class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 transition-all"
-          >
-            <span>✓</span> Đã đánh dấu
-          </span>
+
+      <!-- Khung chọn trạng thái -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
+        <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Giáng sinh năm nay của bạn thế nào?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button id="btn-alone" type="button" class="group flex items-center justify-center gap-3 px-5 py-4 rounded-2xl border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 transition-all text-left">
+            <span class="text-2xl group-hover:scale-110 transition-transform">❄️</span>
+            <div>
+              <div class="font-semibold text-sky-200 text-sm sm:text-base">Giáng sinh năm nay một mình</div>
+              <div class="text-xs text-slate-400">Chill nhẹ, tự thưởng cho bản thân</div>
+            </div>
+          </button>
+
+          <button id="btn-warm" type="button" class="group flex items-center justify-center gap-3 px-5 py-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 transition-all text-left">
+            <span class="text-2xl group-hover:scale-110 transition-transform">🔥</span>
+            <div>
+              <div class="font-semibold text-amber-200 text-sm sm:text-base">Giáng sinh năm nay ấm rồi</div>
+              <div class="text-xs text-slate-400">Có người thương & niềm vui kề bên</div>
+            </div>
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Trạng thái Giáng Sinh 2026">
-          <button
-            id="btn-mood-alone"
-            type="button"
-            class="mood-btn relative flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 border"
-          >
-            <span class="text-xl">❄️</span>
-            <span>Giáng sinh năm nay một mình</span>
-          </button>
-          <button
-            id="btn-mood-warm"
-            type="button"
-            class="mood-btn relative flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 border"
-          >
-            <span class="text-xl">🔥</span>
-            <span>Giáng sinh năm nay ấm rồi</span>
-          </button>
-        </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-3 text-xs text-white/80">
-          <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/25">
-            ❄️ Một mình: <strong id="stat-alone" class="text-sky-200">0</strong> người
-          </span>
-          <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/25">
-            🔥 Ấm rồi: <strong id="stat-warm" class="text-amber-200">0</strong> người
-          </span>
-        </div>
-
-        <p id="mood-status-note" class="mt-2.5 text-xs text-white/65 italic">
-          Đã lưu dấu ấn của bạn cho mùa Giáng Sinh 2026 ✨
-        </p>
-      </div>
-    </section>
-    <section id="countdown-section" class="py-8 reveal">
-      <div class="text-center mb-6">
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
-          Đếm Ngược Đến Đêm Giáng Sinh
-        </h2>
-        <p class="text-xs sm:text-sm text-white/65 mt-1">25 tháng 12, 2026 • 00:00:00</p>
-      </div>
-      <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
-        <div class="glass-card rounded-3xl p-5 text-center">
-          <div id="cd-days" class="font-serif text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</div>
-          <div class="text-xs sm:text-sm text-white/70 mt-1.5 uppercase tracking-wider">Ngày</div>
-        </div>
-        <div class="glass-card rounded-3xl p-5 text-center">
-          <div id="cd-hours" class="font-serif text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</div>
-          <div class="text-xs sm:text-sm text-white/70 mt-1.5 uppercase tracking-wider">Giờ</div>
-        </div>
-        <div class="glass-card rounded-3xl p-5 text-center">
-          <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</div>
-          <div class="text-xs sm:text-sm text-white/70 mt-1.5 uppercase tracking-wider">Phút</div>
-        </div>
-        <div class="glass-card rounded-3xl p-5 text-center">
-          <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl font-bold text-amber-200 tabular-nums">00</div>
-          <div class="text-xs sm:text-sm text-white/70 mt-1.5 uppercase tracking-wider">Giây</div>
-        </div>
-      </div>
-      <div
-        id="countdown-celebration"
-        class="hidden max-w-2xl mx-auto glass-card rounded-3xl p-8 text-center border-amber-300/40"
-      >
-        <div class="text-4xl mb-2">🎄✨🎅</div>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-amber-200">Merry Christmas 2026!</h3>
-        <p class="text-white/85 mt-2 text-sm sm:text-base">
-          Chúc bạn một mùa Giáng Sinh ngập tràn phép màu, yêu thương và bình an!
-        </p>
-      </div>
-    </section>
-    <section id="trees-section" class="py-12 reveal">
-      <div class="text-center mb-8">
-        <span class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold">Không gian tương tác</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Các Cây Giáng Sinh</h2>
-        <p class="text-sm text-white/75 mt-2 max-w-xl mx-auto">
-          Chạm vào tán cây để tự tay treo quả châu lấp lánh, hoặc bấm vào <strong class="text-amber-200">ngôi sao trên đỉnh</strong> để thả cơn mưa bụi sao nhé ✨
-        </p>
-      </div>
-
-      <div class="glass-card rounded-[2rem] p-5 sm:p-8">
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-          <button
-            data-tree="classic"
-            class="tree-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition-all border"
-          >
-            🎄 Cây Thông Cổ Điển
-          </button>
-          <button
-            data-tree="arctic"
-            class="tree-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition-all border"
-          >
-            ❄️ Cây Thông Tuyết Bắc Cực
-          </button>
-          <button
-            data-tree="stardust"
-            class="tree-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition-all border"
-          >
-            ✨ Cây Thông Ánh Sao
-          </button>
-        </div>
-        <div
-          id="tree-stage"
-          class="relative tree-stage-glow rounded-3xl py-6 px-4 flex flex-col items-center justify-center min-h-[420px] sm:min-h-[480px] overflow-hidden lights-gentle"
-        >
-          <div id="tree-svg-container" class="relative w-full max-w-[340px] select-none">
+        <div class="pt-3 border-t border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/30 text-sky-100">
+              ❄️ Một mình: <strong id="alone-count" class="text-sky-300 font-bold">0</strong> người
+            </span>
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-950/70 border border-amber-400/30 text-amber-100">
+              🔥 Ấm rồi: <strong id="warm-count" class="text-amber-300 font-bold">0</strong> người
+            </span>
           </div>
-
-          <p id="tree-name-caption" class="mt-3 font-script text-2xl text-amber-200"></p>
-          <p class="text-xs text-white/60 mt-1">
-            Đã treo: <span id="ornament-count" class="text-white font-semibold">0</span> quả châu
+          <p id="status-message" class="text-xs sm:text-sm italic text-slate-300">
+            ✨ Chọn một trạng thái phía trên để đánh dấu mùa Giáng Sinh 2026 của bạn nhé!
           </p>
         </div>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-          <button
-            id="btn-light-gentle"
-            class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white/15 border border-white/25 text-white hover:bg-white/20 transition-all"
-          >
-            ✨ Nhấp nháy dịu
-          </button>
-          <button
-            id="btn-light-sparkle"
-            class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white/5 border border-white/15 text-white/80 hover:bg-white/15 transition-all"
-          >
-            🌟 Lung linh
-          </button>
-          <button
-            id="btn-light-toggle"
-            class="light-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white/5 border border-white/15 text-white/80 hover:bg-white/15 transition-all"
-          >
-            💡 Tắt/Bật đèn
-          </button>
-          <button
-            id="btn-clear-ornaments"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-rose-500/15 border border-rose-300/25 text-rose-200 hover:bg-rose-500/25 transition-all"
-          >
-            ↺ Làm mới quả châu
-          </button>
+      </div>
+    </header>
+
+    <!-- Khu vực 3 Cây Thông Tương Tác -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-amber-100">🎄 Cây Thông Phép Màu</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Chạm vào tán cây để treo quả châu • Bấm vào ngôi sao trên đỉnh để thả bụi sao</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-tree="classic" class="tree-tab px-3.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/25 border border-emerald-400/50 text-emerald-100">Cây Cổ Điển</button>
+          <button type="button" data-tree="arctic" class="tree-tab px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-slate-300 hover:bg-white/10">Tuyết Bắc Cực</button>
+          <button type="button" data-tree="starlight" class="tree-tab px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-slate-300 hover:bg-white/10">Ánh Sao Vàng</button>
+          <button id="clear-ornaments" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-400/30 text-rose-200 hover:bg-rose-500/25">Gỡ châu</button>
         </div>
       </div>
+
+      <div class="relative flex flex-col items-center justify-center py-4">
+        <div id="tree-stage" class="relative w-[300px] sm:w-[340px] h-[380px] flex items-center justify-center select-none">
+          <svg id="interactive-tree-svg" viewBox="0 0 320 380" class="w-full h-full overflow-visible cursor-pointer">
+            <defs>
+              <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="foliageGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="tree-stop-1" offset="0%" stop-color="#34d399" />
+                <stop id="tree-stop-2" offset="55%" stop-color="#059669" />
+                <stop id="tree-stop-3" offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+            </defs>
+
+            <!-- Hào quang dưới gốc -->
+            <ellipse cx="160" cy="348" rx="105" ry="18" fill="rgba(251, 191, 36, 0.14)" />
+
+            <!-- Thân cây -->
+            <rect x="142" y="302" width="36" height="44" rx="6" fill="#5c3a21" />
+
+            <!-- Các tầng tán lá -->
+            <g id="tree-foliage">
+              <polygon points="160,130 52,306 268,306" fill="url(#foliageGrad)" />
+              <polygon points="160,82 72,226 248,226" fill="url(#foliageGrad)" />
+              <polygon points="160,42 96,152 224,152" fill="url(#foliageGrad)" />
+            </g>
+
+            <!-- Dây đèn trang trí -->
+            <path d="M108 135 Q160 158 212 135" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity="0.8" />
+            <path d="M84 205 Q160 236 236 205" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity="0.8" />
+            <path d="M62 282 Q160 318 258 282" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity="0.8" />
+
+            <!-- Lớp chứa quả châu người dùng gắn -->
+            <g id="ornaments-layer"></g>
+
+            <!-- Ngôi sao đỉnh cây -->
+            <g id="tree-star" class="cursor-pointer">
+              <circle cx="160" cy="34" r="28" fill="url(#starGlow)" />
+              <polygon points="160,10 166,25 182,26 170,36 174,52 160,43 146,52 150,36 138,26 154,25" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+        <p id="tree-caption" class="text-xs text-slate-400 mt-1">Đã treo <strong id="ornament-count" class="text-amber-300">0</strong> quả châu lên cây</p>
+      </div>
     </section>
-    <section id="wishes-section" class="py-12 reveal">
-      <div class="text-center mb-9">
-        <span class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold">Món quà tinh thần</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Những Lời Chúc Giáng Sinh</h2>
-        <p id="wishes-mode-desc" class="text-sm text-white/75 mt-2 max-w-xl mx-auto">
-          Chạm vào từng hộp quà để mở ra những lời chúc chữa lành dành riêng cho tâm trạng hiện tại của bạn.
-        </p>
-      </div>
-      <div id="gifts-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-10">
-        <!-- Populated via JS -->
-      </div>
-      <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 text-center">
-        <button
-          id="btn-random-wish"
-          class="px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-slate-900 shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-95 transition-all"
-        >
-          Rút một lời chúc đặc biệt ✨
+
+    <!-- Hộp quà lời chúc -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-amber-100">🎁 Hộp Quà Lời Chúc</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Mở một hộp quà bất kỳ để nhận thông điệp dành riêng cho tâm trạng của bạn</p>
+        </div>
+        <button id="random-wish-btn" type="button" class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 transition">
+          🎲 Rút lời chúc ngẫu nhiên
         </button>
-
-        <div
-          id="random-wish-box"
-          class="mt-6 p-6 rounded-2xl bg-black/25 border border-white/15 hidden transition-all"
-        >
-          <div class="font-script text-2xl text-amber-200 mb-2">Gửi bạn mùa Noel 2026</div>
-          <p id="random-wish-text" class="text-sm sm:text-base text-white/95 leading-relaxed italic"></p>
-          <div class="mt-4 flex justify-center">
-            <button
-              id="btn-copy-wish"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center gap-2 transition-all"
-            >
-              <span>📋</span> Sao chép lời chúc
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="wall-section" class="py-12 reveal">
-      <div class="text-center mb-9">
-        <span class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold">Bức tường điều ước</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Gửi Gắm Điều Ước 2026</h2>
-        <p class="text-sm text-white/75 mt-2">
-          Viết lại một điều ước nhỏ hoặc lời chúc cho bản thân và người thương, rồi treo lên bức tường lung linh này nhé.
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Wish Form -->
-        <form id="wish-form" class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
-          <div>
-            <label for="wish-name" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5"
-              >Tên của bạn (để trống nếu ẩn danh)</label
-            >
-            <input
-              id="wish-name"
-              type="text"
-              maxlength="32"
-              placeholder="Ví dụ: Minh Anh, Mèo Mùa Đông..."
-              class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amber-300/60 text-sm"
-            />
-          </div>
+      <div id="gift-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
 
-          <div>
-            <span class="block text-xs uppercase tracking-wider text-white/75 mb-1.5">Trạng thái của bạn</span>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                id="wish-mood-alone"
-                class="wish-mood-btn py-2 px-3 rounded-xl text-xs font-medium border bg-sky-400/20 border-sky-300/50 text-sky-100 transition-all"
-              >
-                ❄️ Một mình
-              </button>
-              <button
-                type="button"
-                id="wish-mood-warm"
-                class="wish-mood-btn py-2 px-3 rounded-xl text-xs font-medium border bg-white/5 border-white/15 text-white/70 hover:bg-white/10 transition-all"
-              >
-                🔥 Ấm rồi
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label for="wish-content" class="block text-xs uppercase tracking-wider text-white/75 mb-1.5"
-              >Điều ước / Lời chúc</label
-            >
-            <textarea
-              id="wish-content"
-              rows="3"
-              maxlength="220"
-              required
-              placeholder="Mong năm mới 2027 sẽ thật dịu dàng, bình an và nhiều niềm vui..."
-              class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amber-300/60 text-sm resize-none"
-            ></textarea>
-          </div>
-
-          <div>
-            <span class="block text-xs uppercase tracking-wider text-white/75 mb-2">Chọn màu quả châu</span>
-            <div id="color-picker" class="flex items-center gap-3">
-              <button type="button" data-color="#fbbf24" class="color-dot w-8 h-8 rounded-full bg-amber-400 ring-2 ring-white scale-110 transition-transform" aria-label="Vàng"></button>
-              <button type="button" data-color="#f43f5e" class="color-dot w-8 h-8 rounded-full bg-rose-500 opacity-75 hover:opacity-100 transition-transform" aria-label="Đỏ hồng"></button>
-              <button type="button" data-color="#38bdf8" class="color-dot w-8 h-8 rounded-full bg-sky-400 opacity-75 hover:opacity-100 transition-transform" aria-label="Xanh băng"></button>
-              <button type="button" data-color="#34d399" class="color-dot w-8 h-8 rounded-full bg-emerald-400 opacity-75 hover:opacity-100 transition-transform" aria-label="Xanh lá"></button>
-              <button type="button" data-color="#c084fc" class="color-dot w-8 h-8 rounded-full bg-purple-400 opacity-75 hover:opacity-100 transition-transform" aria-label="Tím mơ"></button>
-            </div>
-          </div>
-
-          <button
-            id="btn-submit-wish"
-            type="submit"
-            class="w-full py-3.5 rounded-2xl font-semibold text-sm bg-white/15 hover:bg-white/25 border border-white/25 text-white transition-all active:scale-95"
-          >
-            Treo điều ước lên tường ✨
-          </button>
-        </form>
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                data-filter="all"
-                class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/30 transition-all"
-              >
-                Tất cả
-              </button>
-              <button
-                type="button"
-                data-filter="alone"
-                class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/70 border border-white/15 hover:bg-white/15 transition-all"
-              >
-                ❄️ Một mình
-              </button>
-              <button
-                type="button"
-                data-filter="warm"
-                class="wall-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/70 border border-white/15 hover:bg-white/15 transition-all"
-              >
-                🔥 Ấm rồi
-              </button>
-            </div>
-            <span id="wish-count-label" class="text-xs text-white/60">Đang đồng bộ...</span>
-          </div>
-
-          <div id="wish-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          </div>
+      <!-- Khung hiển thị lời chúc vừa mở -->
+      <div id="opened-wish-box" class="hidden glass-card glow-accent rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span id="opened-wish-tag" class="text-xs font-semibold text-amber-300">🎁 Lời chúc Giáng Sinh 2026</span>
+          <p id="opened-wish-text" class="text-sm sm:text-base text-white leading-relaxed"></p>
         </div>
-      </div>
-    </section>
-    <footer class="pt-10 pb-6 text-center text-xs sm:text-sm text-white/55 border-t border-white/10">
-      <p>Made with warmth &amp; stardust for <span class="text-amber-200">Giáng Sinh 2026</span> ❄️🎄</p>
-    </footer>
-  </div>
-  <div id="music-widget" class="fixed bottom-4 right-4 z-50 w-[320px] max-w-[calc(100vw-2rem)]">
-    <div class="glass-card rounded-3xl overflow-hidden shadow-2xl">
-      <!-- Compact Header Bar -->
-      <div class="p-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Spinning Vinyl Icon -->
-          <div
-            id="vinyl-disc"
-            class="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-900 via-slate-700 to-slate-900 border-2 border-amber-300/60 flex items-center justify-center shrink-0 vinyl-spinning vinyl-paused shadow-md"
-          >
-            <div class="w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-slate-900"></div>
-          </div>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold text-white truncate">Chẳng Giống Giáng Sinh</div>
-            <div class="text-[11px] text-white/65 truncate">Lu ft. Willistic &amp; datfitzx</div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Equalizer -->
-          <div id="eq-bars" class="flex items-end gap-0.5 h-5 eq-paused" aria-hidden="true">
-            <span class="eq-bar" style="animation-delay: 0s"></span>
-            <span class="eq-bar" style="animation-delay: 0.2s"></span>
-            <span class="eq-bar" style="animation-delay: 0.4s"></span>
-          </div>
-          <!-- Collapse/Expand Button -->
-          <button
-            id="btn-toggle-player"
-            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition-transform"
-            aria-label="Mở rộng hoặc thu gọn trình phát nhạc"
-          >
-            ▲
-          </button>
-        </div>
-      </div>
-
-      <!-- Expandable Body -->
-      <div id="player-body" class="px-3.5 pb-3.5 hidden border-t border-white/10 pt-3">
-        <!-- Audio Mode Tabs -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/30 mb-3 text-xs">
-          <button
-            id="tab-youtube"
-            class="py-1.5 rounded-lg font-medium bg-white/20 text-white transition-all"
-          >
-            🎬 Nhạc gốc (YT)
-          </button>
-          <button
-            id="tab-lofi"
-            class="py-1.5 rounded-lg font-medium text-white/70 hover:text-white transition-all"
-          >
-            🎹 Giai điệu Lo-fi
-          </button>
-        </div>
-        <div id="panel-youtube" class="rounded-2xl overflow-hidden bg-black/40 border border-white/10">
-          <iframe
-            class="w-full aspect-video"
-            src="https://www.youtube.com/embed/7Bh8FOTNWAE?rel=0"
-            title="Chẳng Giống Giáng Sinh - Lu ft. Willistic & datfitzx"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div id="panel-lofi" class="hidden rounded-2xl bg-black/25 border border-white/10 p-4 text-center">
-          <p class="text-xs text-white/80 mb-3">
-            Giai điệu hộp nhạc &amp; piano mùa đông dịu êm (chạy trực tiếp không cần mạng)
-          </p>
-          <button
-            id="btn-lofi-play"
-            class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-300 to-amber-200 text-slate-900 hover:scale-105 active:scale-95 transition-all"
-          >
-            ▶ Phát giai điệu mùa đông
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    id="toast"
-    class="fixed top-6 left-1/2 -translate-x-1/2 z-[120] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm text-white font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px]"
-  >
-    Thông báo
-  </div>
-  <div
-    id="gift-modal"
-    class="fixed inset-0 z-[110] bg-black/65 backdrop-blur-sm hidden items-center justify-center p-4"
-  >
-    <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-8 text-center relative animate-[popOrnament_0.35s_ease]">
-      <div class="text-4xl mb-3">🎁✨</div>
-      <h3 id="modal-title" class="font-script text-3xl text-amber-200 mb-3">Món quà nhỏ</h3>
-      <p id="modal-body" class="text-sm sm:text-base text-white/90 leading-relaxed mb-6"></p>
-      <div class="flex items-center justify-center gap-3">
-        <button
-          id="btn-modal-copy"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white"
-        >
+        <button id="copy-wish-btn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100">
           📋 Sao chép
         </button>
-        <button
-          id="btn-modal-close"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm bg-amber-300 text-slate-900 font-semibold hover:bg-amber-200"
-        >
-          Đóng lại
+      </div>
+    </section>
+
+    <!-- Tường Ghi Chú & Điều Ước Cộng Đồng (Đồng bộ Firebase) -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-amber-100">💌 Tường Điều Ước 2026</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Gửi lời nhắn hoặc điều ước của bạn — mọi người đều có thể đọc và thả tim</p>
+        </div>
+        <span id="wish-total-badge" class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 self-start sm:self-auto">
+          0 lời nhắn
+        </span>
+      </div>
+
+      <!-- Form gửi ghi chú -->
+      <form id="wish-form" class="space-y-3.5 bg-black/20 p-4 sm:p-5 rounded-2xl border border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="wish-name" type="text" maxlength="40" placeholder="Tên hoặc biệt danh (để trống = Ẩn danh)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/60" />
+          <select id="wish-mood" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-300/60">
+            <option value="alone">❄️ Giáng sinh năm nay một mình</option>
+            <option value="warm">🔥 Giáng sinh năm nay ấm rồi</option>
+          </select>
+        </div>
+        <textarea id="wish-content" rows="3" maxlength="280" required placeholder="Viết lời chúc Giáng Sinh hoặc điều ước năm mới của bạn tại đây..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/60 resize-none"></textarea>
+        <div class="flex items-center justify-between">
+          <span id="form-feedback" class="text-xs text-emerald-300"></span>
+          <button id="submit-wish-btn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:opacity-95 transition shadow-lg">
+            Gửi lên tường ✨
+          </button>
+        </div>
+      </form>
+
+      <!-- Bộ lọc -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white border border-white/25">Tất cả</button>
+        <button type="button" data-filter="alone" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10">❄️ Một mình</button>
+        <button type="button" data-filter="warm" class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10">🔥 Ấm rồi</button>
+      </div>
+
+      <!-- Danh sách thẻ lời chúc -->
+      <div id="wishes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Trình phát nhạc góc dưới bên phải -->
+  <aside id="music-widget" class="fixed bottom-4 right-4 z-50 w-[315px] sm:w-[340px] glass-card rounded-2xl shadow-2xl border border-white/15 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 bg-white/5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="vinyl-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-900 via-slate-700 to-amber-300 border-2 border-amber-200/70 flex items-center justify-center shrink-0 vinyl-spinning vinyl-paused">
+          <div class="w-2.5 h-2.5 rounded-full bg-slate-950"></div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white truncate">Chẳng Giống Giáng Sinh</div>
+          <div class="text-[11px] text-slate-400 truncate">Lu ft. Willistic &amp; datfitzx</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="player-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-semibold">NHẠC GỐC</span>
+        <button id="toggle-player-btn" type="button" aria-label="Thu gọn trình phát nhạc" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-sm flex items-center justify-center">
+          ⌄
         </button>
       </div>
     </div>
-  </div>
-  <script src="script.js" ></script> 
-  <script src="script2.js"></script>
-  </script>
+
+    <div id="music-body" class="p-3.5 space-y-3">
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/30 text-xs">
+        <button id="tab-yt" type="button" class="py-1.5 rounded-lg font-medium bg-white/15 text-white">🎵 Nhạc gốc (YT)</button>
+        <button id="tab-lofi" type="button" class="py-1.5 rounded-lg font-medium text-slate-400 hover:text-white">🎹 Giai điệu Lo-fi</button>
+      </div>
+
+      <!-- Khung YouTube -->
+      <div id="panel-yt" class="rounded-xl overflow-hidden border border-white/10 bg-black">
+        <iframe
+          id="yt-iframe"
+          class="w-full h-36"
+          src="https://www.youtube.com/embed/7Bh8FOTNWAE?rel=0"
+          title="Chẳng Giống Giáng Sinh - Lu ft. Willistic & datfitzx"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Khung Lo-fi tự phát bằng Web Audio -->
+      <div id="panel-lofi" class="hidden rounded-xl p-3 bg-black/25 border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <button id="lofi-play-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300">
+            ▶ Phát giai điệu êm dịu
+          </button>
+          <span id="lofi-state" class="text-[11px] text-slate-400">Đang tạm dừng</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span>🔊</span>
+          <input id="lofi-volume" type="range" min="0" max="1" step="0.05" value="0.35" class="w-full accent-amber-400 cursor-pointer" />
+        </div>
+      </div>
+    </div>
+  </aside>
+   <script src="java2.js"></script>
 </body>
 </html>
