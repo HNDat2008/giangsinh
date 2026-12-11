@@ -43,3 +43,4 @@
         hidePreloader();
       }, 2500);
     })();
+    const DB_URL = "[https://chrimast-a14c4-default-rtdb.asia-southeast1.firebasedatabase.app](https://chrimast-a14c4-default-rtdb.asia-southeast1.firebasedatabase.app)";
