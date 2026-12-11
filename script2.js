@@ -574,10 +574,10 @@
 
       var DEFAULT_WISHES = [
         {
-          id: 'sample-1',
+          id: 'Dev',
           name: 'HNDat',
           text: 'Chúc mọi người một mùa Giáng Sinh 2026 thật ấm áp và hạnh phúc! 🎄✨',
-          mood: 'warm',
+          mood: 'DEV',
           color: '#fbbf24',
           likes: 0,
           createdAt: Date.now() - 3600000,
